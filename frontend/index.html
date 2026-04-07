@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AwareCoders</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .chatbot-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #007bff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.6);
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Chatbot Icon Image */
+        .chatbot-img {
+            width: 45px;
+            height: 45px;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Glowing effect on hover */
+        .chatbot-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.9);
+        }
+
+        /* Chatbot Window */
+        .chatbot-container {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 320px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        /* Fade-in animation for chatbot window */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Chat Header */
+        .chat-header {
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Close Button */
+        .close-btn {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* Chat Body */
+        .chat-body {
+            padding: 10px;
+            height: 250px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        /* Chat Footer */
+        .chat-footer {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+        }
+
+        .chat-footer input {
+            flex: 1;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .chat-footer button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            margin-left: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .chat-footer button:hover {
+            background: #0056b3;
+        }
+
+        /* User Message */
+        .user-message {
+            background-color: #007bff;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 10px 10px 0 10px;
+            margin: 5px 0;
+            text-align: left;
+            max-width: 80%;
+            margin-left: auto;
+            display: inline-block;
+            word-wrap: break-word;
+            width: fit-content;
+        }
+
+        /* Bot Message */
+        .bot-message {
+            background-color: #f1f1f1;
+            color: #000;
+            padding: 6px 10px;
+            border-radius: 10px;
+            margin: 5px 0;
+            text-align: left;
+            max-width: 80%;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+             <h2 style="margin-top: 10px;">AwareCoders</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="abtus.html">About Us</a></li>
+            <li><a href="contactus2.html">Contact Us</a></li>
+            <li><a href="aboutproject2.html">About Project</a></li>
+            <li><a href="login.html">Login / Sign up</a></li>
+        </ul>
+    </nav>
+    <h2 style="text-align: center; margin-top: 20px;">
+        Start practicing your skills from today for a better tomorrow...
+    </h2>
+    <h2 style="text-align: center;">Best platforms for practicing coding :</h2>
+    <div class="outer-card">
+        <div class="card-container">
+            <div class="card">
+                <a href="https://leetcode.com/problemset/"><img src="https://leetcode.com/static/images/LeetCode_logo.png" alt="Leetcode">
+                <h3>Leetcode</h3></a>
+            </div>
+            <div class="card">
+                <a href="https://www.codechef.com/practice"><img src="https://s3.amazonaws.com/discourseproduction/original/1X/ba28115bd3d5badf6cce0eb175d5875dadee3b12.png" alt="Image B">
+                <h3>Codechef</h3></a>
+            </div>
+            <div class="card">
+                <a href="https://www.codecademy.com/"><img src="https://tse1.mm.bing.net/th?id=OIP.RXNO_ju6st-xMlxydNoSbgAAAA&pid=Api&P=0&h=220" alt="Codeacademy">
+                <h3>Codeacademy</h3></a>
+            </div>
+            <div class="card">
+                <a href="https://www.hackerrank.com/"><img src="https://gdm-catalog-fmapi-prod.imgix.net/ProductLogo/8b9fc1fa-bb42-45c6-957b-3b6611c542f1.png?ixlib=react-9.0.3&ch=Width%2CDPR&auto=format&w=4088" alt="Image D">
+                <h3>HackerRank</h3></a>
+            </div>
+            <div class="card">
+                <a href="https://www.interviewbit.com/practice/"><img src="https://media.glassdoor.com/sqll/1605105/interviewbit-squarelogo-1492428049653.png" alt="Image D">
+                <h3>Interview Bit</h3></a>
+            </div>
+            <div class="card">
+                <a href="https://www.geeksforgeeks.org/explore?page=1&sortBy=submissions"><img src="https://media.geeksforgeeks.org/wp-content/uploads/20230403183704/gfg_logo.png" alt="Image E">
+                <h3>GeeksForGeeks</h3></a>
+            </div>
+            <div class="card">
+                <a href="https://www.hackerearth.com/practice/"><img src="https://images.g2crowd.com/uploads/product/image/social_landscape/social_landscape_3eb1662d2bf21f2b0faf1662d9b2bd7f/hackerearth.jpeg" alt="Image F">
+                <h3>HackerEarth</h3></a>
+            </div>
+            <div class="card">
+                <a href="https://www.w3schools.com/exercises/index.php"><img src="https://www.deltadigit.com/wp-content/uploads/2021/11/W3-Schools-Logo.webp" alt="Image F">
+                <h3>W3Schools</h3></a>
+            </div>
+        </div>
+    </div><br>
+    
+    <h2 style="text-align: center;">
+        Learn On demand skills for free with best faculties :
+    </h2>
+    <div class="outer-cards">
+        <div class="card-containers">
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=HVjjoMvutj4"><img src="https://tse2.mm.bing.net/th?id=OIP.2twpfgzbSPVUqameOsOL5wHaHa&pid=Api&P=0&h=220" alt="Image A">
+                <h3>Full Stack Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=VaSjiJMrq24"><img src="https://tse3.mm.bing.net/th?id=OIP.tP_CSnPwaJc1lEJgEvlFygHaHw&pid=Api&P=0&h=220" alt="Image B">
+                <h3>Data Analyst</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=hQcFE0RD0cQ"><img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/devops-10389829-8509901.png?f=webp&w=512" alt="Image C">
+                <h3>Devops</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=2LaAJq1lB1Q&list=PL9ooVrP1hQOFtZ5oAAeOgi_nH-txMcDMu"><img src="https://static.vecteezy.com/system/resources/previews/019/518/499/original/cloud-computing-icon-for-your-website-mobile-presentation-and-logo-design-free-vector.jpg" alt="Image D">
+                <h3>Cloud Computing</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=Ubg3PenEdNw&list=PLEiEAq2VkUUJfeP9bgWAEs-NbGJyYXc-v"><img src="https://static.vecteezy.com/system/resources/previews/006/173/028/non_2x/computer-repair-logo-template-computer-pixels-logo-software-development-design-free-vector.jpg" alt="Image E">
+                <h3>Software Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=gDZ6czwuQ18"><img src="https://tse4.mm.bing.net/th?id=OIP.FWY-2gSj5_y_t9InobzoqAHaF7&pid=Api&P=0&h=180.jpg" alt="Image F">
+                <h3>Data Science</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=u64gyCdqawU"><img src="https://tse4.mm.bing.net/th?id=OIP.rLgPZEBa-m1Bvw-28WqMDwHaEa&pid=Api&P=0&h=220" alt="Image G">
+                <h3>App Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=BU_afT-aIn0"><img src="https://i.pinimg.com/originals/74/13/eb/7413eb389b7360e1c6f96a8114995989.jpg" alt="Image H">
+                <h3>UI/UX Design</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=kUJPZbUPqro"><img src="https://www.nicepng.com/png/detail/222-2225386_front-end-web-development-logo.png" alt="Image I">
+                <h3>Frontend Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=6imDaucBNyU&list=PLpJ01YjS5Q1ku6VmpZOzAhF5XUtU_J2S3"><img src="https://tse2.mm.bing.net/th?id=OIP.PqhV3SlMbXAr6_RppZu_AwHaF6&pid=Api&P=0&h=220" alt="Image J">
+                <h3>Database Administrator</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=6aF6p2VUORE"><img src="https://thumbs.dreamstime.com/z/blockchain-technology-vector-creative-blue-icon-logo-blockchain-technology-vector-creative-blue-icon-logo-element-white-135993574.jpg" alt="Image K">
+                <h3>Blockchain Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=2RQUDtI2VC8"><img src="https://tse4.mm.bing.net/th?id=OIP.TrGBnchj7zhuCdhun0gqnwAAAA&pid=Api&P=0&h=220" alt="Image L">
+                <h3>Full Stack Java Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=Nre_UBhOWOY"><img src="https://promptengineering.org/content/images/2023/06/Prompt-engineering-logos.png" alt="Image M">
+                <h3>Prompt Engineering</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=ORyi6tTMNqE"><img src="https://pluspng.com/img-png/react-logo-png-react-logo-png-img-900-900-free-transparent-react-png-900x900.jpg" alt="Image N">
+                <h3>MERN Stack Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=1bQwDO88Gyw"><img src="https://tse1.mm.bing.net/th?id=OIP.cevhDxOTXgO6M8gMsM-1aAHaIb&pid=Api&P=0&h=180" alt="Image O">
+                <h3>Flutter Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=48SUuk8e55c"><img src="https://image.pngaaa.com/958/3729958-middle.png" alt="Image p">
+                <h3>MEAN Stack Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=LvC68w9JS4Y"><img src="https://deeplearninganalytics.org/wp-content/uploads/2019/06/ML.png" alt="Image Q">
+                <h3>AI & ML</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=gVDdOucyZrk"><img src="https://static.vecteezy.com/system/resources/previews/009/781/511/original/an-editable-design-icon-of-game-development-vector.jpg" alt="Image R">
+                <h3>Game Development</h3></a>
+            </div>
+            <div class="cards">
+                <a href="https://www.youtube.com/watch?v=v3iUx2SNspY"><img src="https://cdn5.vectorstock.com/i/1000x1000/49/99/cybersecurity-icon-logo-vector-25794999.jpg" alt="Image S">
+                <h3>Cyber Security</h3></a>
+            </div>
+            
+        </div>
+    </div><br>
+
+    <h2 style="text-align: center;">
+        Hackathons & Other coding events :
+    </h2>
+    <div class="outer-cardt">
+        <div class="card-containert">
+            <div class="cardt">
+                <a href="https://devpost.com/hackathons?page=2"><img src="https://iconape.com/wp-content/files/bo/348599/svg/devpost-seeklogo.com.svg" alt="Devpost">
+                <h3>Devpost</h3></a>
+            </div>
+            <div class="cardt">
+                <a href="https://www.eventbrite.com/d/online/free--events/hackathon/"><img src="https://logos-download.com/wp-content/uploads/2019/11/Eventbrite_Logo-420x420.png" alt="Codeacademy">
+                <h3>Eventbrite</h3></a>
+            </div>
+            <div class="cardt">
+                <a href="https://githubhackathon.com/"><img src="https://logos-world.net/wp-content/uploads/2020/11/GitHub-Symbol.png" alt="Image F">
+                <h3>Github Hackathons</h3></a>
+            </div>
+            <div class="cardt">
+                <a href="https://devfolio.co/discover"><img src="https://pbs.twimg.com/profile_images/1507066571633864711/fYsHUznU_400x400.png" alt="Image D">
+                <h3>Devfolio</h3></a>
+            </div>
+            <div class="cardt">
+                <a href="https://hackathons.hackclub.com/"><img src="https://cdn-images-1.medium.com/max/1200/1*U7ykFJyV-Itkrc7aEI-uPQ.png" alt="Image D">
+                <h3>Hackclub</h3></a>
+            </div>
+            <div class="cardt">
+                <a href="https://hacklytics.io/"><img src="https://tse3.mm.bing.net/th?id=OIP.UY-Diqla6lIUUbz5rHvEJQHaHa&pid=Api&P=0&h=220" alt="Image F">
+                <h3>Hackylitics</h3></a>
+            </div>
+            <div class="cardt">
+                <a href="https://www.openhackathons.org/s/upcoming-events"><img src="https://i.pinimg.com/736x/86/7b/37/867b37b866c6f58ab430aaa8ceac66f7.jpg" alt="Image B">
+                <h3>OpenHackathons</h3></a>
+            </div>
+            <div class="cardt">
+                <a href="https://www.hackerearth.com/challenges/hackathon/"><img src="https://images.g2crowd.com/uploads/product/image/social_landscape/social_landscape_3eb1662d2bf21f2b0faf1662d9b2bd7f/hackerearth.jpeg" alt="Image E">
+                <h3>HackerEarth</h3></a>
+            </div>
+        </div>
+    </div><br>
+
+    <h2 style="text-align: center;">Build Your Profile :</h2>
+    <h3 style="text-align: center;">Because your profile matters...</h3>
+    <div class="outer-cardf">
+        <div class="card-containerf">
+            <div class="cardf">
+                <a href="https://www.linkedin.com/"><img src="https://tse4.mm.bing.net/th?id=OIP.ZKu7K_oqq7FoFwKHizAZHwHaHk&pid=Api&P=0&h=220" alt="Devpost">
+                <h3>Linkedin</h3></a>
+            </div>
+            <div class="cardf">
+                <a href="https://in.indeed.com/?r=us"><img src="https://tse4.mm.bing.net/th?id=OIP.fklgvAd0M0_yBjZo6BOpHgAAAA&pid=Api&P=0&h=220" alt="Codeacademy">
+                <h3>Indeed</h3></a>
+            </div>
+            <div class="cardf">
+                <a href="https://www.naukri.com/"><img src="https://tse1.mm.bing.net/th?id=OIP.gYpd5tH9Nh6PkC6U_RemMQHaHa&pid=Api&P=0&h=220" alt="Image F">
+                <h3>Naukri.com</h3></a>
+            </div>
+            <div class="cardf">
+                <a href="https://www.glassdoor.co.in/index.htm"><img src="https://tse2.mm.bing.net/th?id=OIP.jrkRabEz-oS8bEZ9OfCVTAHaHa&pid=Api&P=0&h=220" alt="Image D">
+                <h3>Glassdoor</h3></a>
+            </div>
+        </div>
+    </div><br>
+    
+    
+    <h2 style="text-align: center;">Best IT Companies For You...</h2>
+    <div class="imgbox">
+        <div class="imgmove">
+            <!-- First set of images -->
+            <img src="https://1000logos.net/wp-content/uploads/2016/11/google-logo.jpg" alt="Image 1">
+            <img src="https://tse1.mm.bing.net/th?id=OIP.ZWWhhyMKBERmMmpmyALFuQHaHa&pid=Api&P=0&h=220" alt="Image 2">
+            <img src="https://secureyourtrademark.com/wp-content/uploads/2020/10/img-apple-logo.jpg" alt="Image 3">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Logo_de_Facebook.png" alt="Image 4">
+            <img src="https://clipground.com/images/amazon-app-logo-clipart-5.png" alt="Image 5">
+            <img src="https://tse2.mm.bing.net/th?id=OIP.Zg3aXyayZ6tkCRmw9b8W5gHaFP&pid=Api&P=0&h=220" alt="Image 6">
+            <img src="http://www.cultjer.com/img/ug_photo/2016_09/76248820160921034356.jpg" alt="Image 7">
+            <img src="https://tse1.mm.bing.net/th?id=OIP.GrPHoVCnSaDkZ_nYEWLAUQHaFJ&pid=Api&P=0&h=220" alt="Image 8">
+            <img src="https://vectorseek.com/wp-content/uploads/2023/07/Twitter-X-Logo-Vector-01-2.jpg" alt="Image 9">
+            <img src="http://1000logos.net/wp-content/uploads/2017/02/Colors-HP-Logo.jpg" alt="Image 10">
+            <img src="https://logodownload.org/wp-content/uploads/2015/05/uber-logo-1-1.png" alt="Image 11">
+
+
+            <img src="https://tse1.mm.bing.net/th?id=OIP.PWb0ottxUtR1QhSE8nS67gHaHa&pid=Api&P=0&h=220" alt="Image 1">
+            <img src="https://tse3.mm.bing.net/th?id=OIP.qiidhihdaOqzaYRIl950aQHaE8&pid=Api&P=0&h=220" alt="Image 2">
+            <img src="https://static.vecteezy.com/system/resources/previews/020/190/469/original/infosys-logo-infosys-icon-free-free-vector.jpg" alt="Image 4">
+            <img src="https://tse4.mm.bing.net/th?id=OIP.cKAHFqOjJ4LTN2kvRwgyLgHaEK&pid=Api&P=0&h=220" alt="Image 5">
+            <img src="https://tse3.mm.bing.net/th?id=OIP.2pT1Aw-fWd0SE4AxN4iSdAHaEK&pid=Api&P=0&h=220" alt="Image 6">
+            <img src="https://tse2.mm.bing.net/th?id=OIP.yKW0vY2oXU2fll6NLaYvDgHaHa&pid=Api&P=0&h=220" alt="Image 7">
+            <img src="https://logos-world.net/wp-content/uploads/2020/07/Accenture-Symbol.png" alt="Image 8">
+            <img src="https://tse4.mm.bing.net/th?id=OIP.hOhaxcYByix_pZ351pATMQHaE8&pid=Api&P=0&h=220" alt="Image 9">
+            <img src="https://logos-download.com/wp-content/uploads/2019/01/Cognizant_Technology_Solutions_Corp_Logo.png" alt="Image 10">
+            <img src="http://tous-logos.com/wp-content/uploads/2018/05/Embl%C3%A8me-Capgemini.jpg" alt="Image 11">
+            <img src="https://tse1.mm.bing.net/th?id=OIP.bRZAHFKu8GISvfHqtdxvtQAAAA&pid=Api&P=0&h=220" alt="Image 12">
+            <img src="https://www.advisersoftware.com/wp-content/uploads/connections-images/genpact/Logo-721c25fab0a3558c262a172d9830d6d5.png" alt="Image 13">
+            <img src="https://tse3.mm.bing.net/th?id=OIP.xUfm9r2lKybIh0S1xu2RJwHaDi&pid=Api&P=0&h=220" alt="Image 14">
+            <img src="https://www.techpluto.com/wp-content/uploads/2019/11/mindtree.jpg" alt="Image 15">
+            
+            <!-- Duplicate set of images for smooth scrolling -->
+            <img src="https://1000logos.net/wp-content/uploads/2016/11/google-logo.jpg" alt="Image 1">
+            <img src="https://tse1.mm.bing.net/th?id=OIP.ZWWhhyMKBERmMmpmyALFuQHaHa&pid=Api&P=0&h=220" alt="Image 2">
+            <img src="https://secureyourtrademark.com/wp-content/uploads/2020/10/img-apple-logo.jpg" alt="Image 3">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Logo_de_Facebook.png" alt="Image 4">
+            <img src="https://clipground.com/images/amazon-app-logo-clipart-5.png" alt="Image 5">
+            <img src="https://tse2.mm.bing.net/th?id=OIP.Zg3aXyayZ6tkCRmw9b8W5gHaFP&pid=Api&P=0&h=220" alt="Image 6">
+            <img src="http://www.cultjer.com/img/ug_photo/2016_09/76248820160921034356.jpg" alt="Image 7">
+            <img src="https://tse1.mm.bing.net/th?id=OIP.GrPHoVCnSaDkZ_nYEWLAUQHaFJ&pid=Api&P=0&h=220" alt="Image 8">
+            <img src="https://vectorseek.com/wp-content/uploads/2023/07/Twitter-X-Logo-Vector-01-2.jpg" alt="Image 9">
+            <img src="http://1000logos.net/wp-content/uploads/2017/02/Colors-HP-Logo.jpg" alt="Image 10">
+            <img src="https://logodownload.org/wp-content/uploads/2015/05/uber-logo-1-1.png" alt="Image 11">
+
+            <img src="https://tse1.mm.bing.net/th?id=OIP.PWb0ottxUtR1QhSE8nS67gHaHa&pid=Api&P=0&h=220" alt="Image 1">
+            <img src="https://tse3.mm.bing.net/th?id=OIP.qiidhihdaOqzaYRIl950aQHaE8&pid=Api&P=0&h=220" alt="Image 2">
+            <img src="https://tse1.mm.bing.net/th?id=OIP.kc-tOD0bP3lbaCgL8AxPZAAAAA&pid=Api&P=0&h=220" alt="Image 3">
+            <img src="https://static.vecteezy.com/system/resources/previews/020/190/469/original/infosys-logo-infosys-icon-free-free-vector.jpg" alt="Image 4">
+            <img src="https://tse4.mm.bing.net/th?id=OIP.cKAHFqOjJ4LTN2kvRwgyLgHaEK&pid=Api&P=0&h=220" alt="Image 5">
+            <img src="https://tse3.mm.bing.net/th?id=OIP.2pT1Aw-fWd0SE4AxN4iSdAHaEK&pid=Api&P=0&h=220" alt="Image 6">
+            <img src="https://tse2.mm.bing.net/th?id=OIP.yKW0vY2oXU2fll6NLaYvDgHaHa&pid=Api&P=0&h=220" alt="Image 7">
+            <img src="https://logos-world.net/wp-content/uploads/2020/07/Accenture-Symbol.png" alt="Image 8">
+            <img src="https://tse4.mm.bing.net/th?id=OIP.hOhaxcYByix_pZ351pATMQHaE8&pid=Api&P=0&h=220" alt="Image 9">
+            <img src="https://logos-download.com/wp-content/uploads/2019/01/Cognizant_Technology_Solutions_Corp_Logo.png" alt="Image 10">
+            <img src="http://tous-logos.com/wp-content/uploads/2018/05/Embl%C3%A8me-Capgemini.jpg" alt="Image 11">
+            <img src="https://tse1.mm.bing.net/th?id=OIP.bRZAHFKu8GISvfHqtdxvtQAAAA&pid=Api&P=0&h=220" alt="Image 12">
+            <img src="https://www.advisersoftware.com/wp-content/uploads/connections-images/genpact/Logo-721c25fab0a3558c262a172d9830d6d5.png" alt="Image 13">
+            <img src="https://tse3.mm.bing.net/th?id=OIP.xUfm9r2lKybIh0S1xu2RJwHaDi&pid=Api&P=0&h=220" alt="Image 14">
+            <img src="https://www.techpluto.com/wp-content/uploads/2019/11/mindtree.jpg" alt="Image 15">
+        </div>
+    </div> <br><br>
+    <footer class="footer">
+        <div class="footer-section">
+            <a href="https://www.cashify.in/buy-refurbished-laptops">Buy Refurbished Laptops</a>
+            <a href="https://www.resume-now.com/lp/rnarsmsm121?utm_source=bing&utm_medium=sem&utm_campaign=568035454&utm_term=resume%20builder&network=o&device=c&adposition=&adgroupid=1174280164573426&msclkid=19d580eef03d1fb49069e6525e1a69ba&utm_content=resume%20builder">Build your resume in seconds</a>
+            <a href="https://www.geeksforgeeks.org/a-complete-step-by-step-guide-for-placement-preparation-by-geeksforgeeks/">Placement Preparation</a>
+        </div>
+        <div class="footer-section">
+            <a href="https://trainings.internshala.com/placement-and-job-guarantee-courses/">Placement Guarantee Courses</a>
+            <a href="https://en.z-library.sk/">Free e books to learn</a>
+            <a href="https://projectsgeek.com/btech-projects-for-cse-with-source-code">Project Ideas</a>
+        </div>
+        <div class="footer-section">
+            <a href="https://www.coursera.org/degrees/top-indian">Online Degree Programs</a>
+            <a href="https://in.indeed.com/career-advice/finding-a-job/career-options-after-graduation">Career Guidance</a>
+            <a href="https://internshala.com/internships/">Jobs & internships</a>
+        </div>
+    </footer>
+
+    <div class="chatbot-icon" id="chatbotIcon">
+        <img src="https://cdn3.iconfinder.com/data/icons/chat-bot-emoji-blue-filled-color/300/14134081Untitled-3-4096.png" alt="AI" class="chatbot-img">
+    </div>
+
+    <!-- Chatbot Window -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chat-header">
+            AI Chatbot
+            <span class="close-btn" id="closeChatbot">&times;</span>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <p class="bot-message">Hello! How can I assist you?</p>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Type your message...">
+            <button id="sendMessage">Send</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const chatbotIcon = document.getElementById("chatbotIcon");
+            const chatbotContainer = document.getElementById("chatbotContainer");
+            const closeChatbot = document.getElementById("closeChatbot");
+            const sendMessageButton = document.getElementById("sendMessage");
+            const userInput = document.getElementById("userInput");
+            const chatBody = document.getElementById("chatBody");
+
+            // Toggle chatbot visibility
+            chatbotIcon.addEventListener("click", () => chatbotContainer.style.display = "flex");
+            closeChatbot.addEventListener("click", () => chatbotContainer.style.display = "none");
+
+            // Basic AI Response Logic
+            function getBotResponse(input) {
+                const text = input.toLowerCase();
+
+                if (text.includes("hello") || text.includes("hi")) {
+                    return "Hi User ! What can i do for you 😊";
+                } else if (text.includes("your name")) {
+                    return "I’m your AI assistant chatbot!";
+                } else if (text.includes("help")) {
+                    return "Sure, I can help! You can ask about our services, contact info, or anything else.";
+                } else if (
+                    text.includes("contact") ||
+                    text.includes("contact info") ||
+                    text.includes("how can i contact") ||
+                    text.includes("get in touch") ||
+                    text.includes("email") ||
+                    text.includes("phone")
+                ) {
+                    return "Sure, look at the nav-bar to find the info!!!";
+                } else if (text.includes("about aware coders")) {
+                    return "Aware Coders is a platform that helps learners grow! You can explore more in the About section.";
+                } else if (text.includes("thank")) {
+                    return "You're welcome! 😊";
+                } else if (text.includes("time")) {
+                    return `Current time is: ${new Date().toLocaleTimeString()}`;
+                } else if (text.includes("date")) {
+                    return `Today's date is: ${new Date().toLocaleDateString()}`;
+                } else {
+                    return "I'm not sure how to respond to that. Please try asking something else!";
+                }
+            }
+
+            // Send and process message
+            function sendMessage() {
+                const userText = userInput.value.trim();
+                if (userText === "") return;
+
+                appendMessage("user", userText);
+                userInput.value = "";
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                setTimeout(() => {
+                    const botReply = getBotResponse(userText);
+                    appendMessage("bot", botReply);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 800);
+            }
+
+            // Append message to chat
+            function appendMessage(sender, text) {
+                const message = document.createElement("p");
+                message.className = sender === "user" ? "user-message" : "bot-message";
+                message.textContent = text;
+                chatBody.appendChild(message);
+            }
+
+            // Listeners
+            sendMessageButton.addEventListener("click", sendMessage);
+            userInput.addEventListener("keypress", function (event) {
+                if (event.key === "Enter") sendMessage();
+            });
+        });
+    </script>
+
+    <p style="text-align: center;">&copy; All rights are reserved. Content may be sourced from various websites.</p>
+
+    
+</body>
+</html>
